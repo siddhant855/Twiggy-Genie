@@ -1,0 +1,7 @@
+city,restaurants,open_restaurants,dishes,open_dishes,open_veg,open_jain,open_median_price_inr,open_median_prep_minutes
+Bengaluru,20,18,500,450,358,140,228.0,18.0
+Chennai,20,19,500,475,282,130,319.0,18.0
+Delhi,20,18,500,450,319,82,231.0,18.0
+Hyderabad,20,19,500,475,278,146,341.0,18.0
+Mumbai,20,18,500,450,276,114,322.0,18.0
+Pune,20,19,500,475,365,113,228.0,18.0

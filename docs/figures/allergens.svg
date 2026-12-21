@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 426" role="img" aria-labelledby="heading note">
+<title id="heading">Dishes with each allergen label</title><desc id="note">All 3,000 dishes  /  Labels may overlap. Each track represents 1,000 dishes.</desc>
+<rect width="100%" height="100%" fill="#fcfaf6" rx="20"/>
+<g font-family="Arial, sans-serif" fill="#1e332c">
+<text x="30" y="42" font-size="25" font-weight="bold">Dishes with each allergen label</text>
+<text x="30" y="69" font-size="15" fill="#52645d">All 3,000 dishes  /  Labels may overlap. Each track represents 1,000 dishes.</text>
+<text x="30" y="114" font-size="17">Dairy</text>
+<rect x="166" y="100" width="460" height="16" rx="4" fill="#e8eae3"/>
+<rect x="166" y="100" width="395.60" height="16" rx="4" fill="#d94b25"/>
+<text x="708" y="114" font-size="17" font-weight="bold" text-anchor="end">860</text>
+<text x="30" y="156" font-size="17">Gluten</text>
+<rect x="166" y="142" width="460" height="16" rx="4" fill="#e8eae3"/>
+<rect x="166" y="142" width="336.72" height="16" rx="4" fill="#d94b25"/>
+<text x="708" y="156" font-size="17" font-weight="bold" text-anchor="end">732</text>
+<text x="30" y="198" font-size="17">Soy</text>
+<rect x="166" y="184" width="460" height="16" rx="4" fill="#e8eae3"/>
+<rect x="166" y="184" width="172.50" height="16" rx="4" fill="#d94b25"/>
+<text x="708" y="198" font-size="17" font-weight="bold" text-anchor="end">375</text>
+<text x="30" y="240" font-size="17">Peanut</text>
+<rect x="166" y="226" width="460" height="16" rx="4" fill="#e8eae3"/>
+<rect x="166" y="226" width="171.12" height="16" rx="4" fill="#d94b25"/>
+<text x="708" y="240" font-size="17" font-weight="bold" text-anchor="end">372</text>
+<text x="30" y="282" font-size="17">Tree nut</text>
+<rect x="166" y="268" width="460" height="16" rx="4" fill="#e8eae3"/>
+<rect x="166" y="268" width="160.08" height="16" rx="4" fill="#d94b25"/>
+<text x="708" y="282" font-size="17" font-weight="bold" text-anchor="end">348</text>
+<text x="30" y="324" font-size="17">Egg</text>
+<rect x="166" y="310" width="460" height="16" rx="4" fill="#e8eae3"/>
+<rect x="166" y="310" width="117.30" height="16" rx="4" fill="#d94b25"/>
+<text x="708" y="324" font-size="17" font-weight="bold" text-anchor="end">255</text>
+<text x="30" y="366" font-size="17">Shellfish</text>
+<rect x="166" y="352" width="460" height="16" rx="4" fill="#e8eae3"/>
+<rect x="166" y="352" width="87.86" height="16" rx="4" fill="#d94b25"/>
+<text x="708" y="366" font-size="17" font-weight="bold" text-anchor="end">191</text>
+</g>
+</svg>

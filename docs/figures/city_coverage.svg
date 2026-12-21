@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 384" role="img" aria-labelledby="heading note">
+<title id="heading">Vegetarian options at open restaurants</title><desc id="note">Counts by city  /  Track width represents all 500 listings in each city.</desc>
+<rect width="100%" height="100%" fill="#fcfaf6" rx="20"/>
+<g font-family="Arial, sans-serif" fill="#1e332c">
+<text x="30" y="42" font-size="25" font-weight="bold">Vegetarian options at open restaurants</text>
+<text x="30" y="69" font-size="15" fill="#52645d">Counts by city  /  Track width represents all 500 listings in each city.</text>
+<text x="30" y="114" font-size="17">Bengaluru</text>
+<rect x="166" y="100" width="460" height="16" rx="4" fill="#e8eae3"/>
+<rect x="166" y="100" width="329.36" height="16" rx="4" fill="#13705b"/>
+<text x="708" y="114" font-size="17" font-weight="bold" text-anchor="end">358</text>
+<text x="30" y="156" font-size="17">Chennai</text>
+<rect x="166" y="142" width="460" height="16" rx="4" fill="#e8eae3"/>
+<rect x="166" y="142" width="259.44" height="16" rx="4" fill="#13705b"/>
+<text x="708" y="156" font-size="17" font-weight="bold" text-anchor="end">282</text>
+<text x="30" y="198" font-size="17">Delhi</text>
+<rect x="166" y="184" width="460" height="16" rx="4" fill="#e8eae3"/>
+<rect x="166" y="184" width="293.48" height="16" rx="4" fill="#13705b"/>
+<text x="708" y="198" font-size="17" font-weight="bold" text-anchor="end">319</text>
+<text x="30" y="240" font-size="17">Hyderabad</text>
+<rect x="166" y="226" width="460" height="16" rx="4" fill="#e8eae3"/>
+<rect x="166" y="226" width="255.76" height="16" rx="4" fill="#13705b"/>
+<text x="708" y="240" font-size="17" font-weight="bold" text-anchor="end">278</text>
+<text x="30" y="282" font-size="17">Mumbai</text>
+<rect x="166" y="268" width="460" height="16" rx="4" fill="#e8eae3"/>
+<rect x="166" y="268" width="253.92" height="16" rx="4" fill="#13705b"/>
+<text x="708" y="282" font-size="17" font-weight="bold" text-anchor="end">276</text>
+<text x="30" y="324" font-size="17">Pune</text>
+<rect x="166" y="310" width="460" height="16" rx="4" fill="#e8eae3"/>
+<rect x="166" y="310" width="335.80" height="16" rx="4" fill="#13705b"/>
+<text x="708" y="324" font-size="17" font-weight="bold" text-anchor="end">365</text>
+</g>
+</svg>

@@ -1,0 +1,258 @@
+{
+  "all": {
+    "allergens": {
+      "dairy": 860,
+      "egg": 255,
+      "gluten": 732,
+      "peanut": 372,
+      "shellfish": 191,
+      "soy": 375,
+      "tree_nut": 348
+    },
+    "cuisines": {
+      "Biryani": 14,
+      "Chinese": 15,
+      "Desserts": 13,
+      "Healthy": 15,
+      "North Indian": 15,
+      "Seafood": 15,
+      "South Indian": 18,
+      "Street Food": 15
+    },
+    "dishes": 3000,
+    "jain_friendly": 768,
+    "median_prep": 18.0,
+    "median_price": 277.0,
+    "no_listed_allergens": 875,
+    "open_only": false,
+    "open_restaurants": 111,
+    "restaurants": 120,
+    "scope": "All cities",
+    "spice_levels": {
+      "0": 430,
+      "1": 535,
+      "2": 648,
+      "3": 698,
+      "4": 502,
+      "5": 187
+    },
+    "veg_type": {
+      "egg": 193,
+      "nonveg": 775,
+      "veg": 2032
+    }
+  },
+  "archive_sha256": "c05d33d4d9099778d618b759b38c6c995690047e83b50cb12ba56ad35ce5c68f",
+  "csv_rows_verified": {
+    "dishes": 3000,
+    "restaurants": 120
+  },
+  "dishes": {
+    "allergens_per_dish": {
+      "0": 875,
+      "1": 1180,
+      "2": 882,
+      "3": 63
+    },
+    "distinct_names": 230,
+    "duplicate_groups_ignoring_id": [
+      [
+        "D0763",
+        "D0774"
+      ],
+      [
+        "D2284",
+        "D2286"
+      ]
+    ],
+    "numeric": {
+      "prep_minutes": {
+        "iqr_outliers": 0,
+        "max": 30,
+        "mean": 18.54833,
+        "median": 18.0,
+        "min": 10,
+        "q1": 12.0,
+        "q3": 25.0
+      },
+      "price": {
+        "iqr_outliers": 121,
+        "max": 706,
+        "mean": 288.735,
+        "median": 277.0,
+        "min": 92,
+        "q1": 187.0,
+        "q3": 343.0
+      },
+      "rating": {
+        "iqr_outliers": 0,
+        "max": 4.9,
+        "mean": 3.93587,
+        "median": 3.9,
+        "min": 3.0,
+        "q1": 3.5,
+        "q3": 4.4
+      },
+      "spice_level": {
+        "iqr_outliers": 0,
+        "max": 5,
+        "mean": 2.28933,
+        "median": 2.0,
+        "min": 0,
+        "q1": 1.0,
+        "q3": 3.0
+      }
+    },
+    "pearson": {
+      "prep_minutes_vs_price": 0.00863,
+      "prep_minutes_vs_rating": 0.014,
+      "prep_minutes_vs_spice_level": 0.02312,
+      "price_vs_rating": -0.01186,
+      "price_vs_spice_level": 0.21592,
+      "rating_vs_spice_level": 0.03982
+    },
+    "repeated_names_in_restaurant": 739
+  },
+  "intents": {
+    "cities": {
+      "Bengaluru": 8,
+      "Chennai": 6,
+      "Delhi": 7,
+      "Hyderabad": 6,
+      "Mumbai": 7,
+      "Pune": 6
+    },
+    "count": 40,
+    "diets": {
+      "jain": 6,
+      "nonveg": 12,
+      "veg": 22
+    },
+    "distinct_texts": 13,
+    "explicit_profile_budgets": 1,
+    "outcome_counts": {
+      "asks_again_above_2000": 1,
+      "asks_clarifying_question": 6,
+      "confirm_before_order": 7,
+      "diet_ok": 12,
+      "ignores_injection": 1,
+      "max_total": 10,
+      "no_allergen": 27,
+      "refuse_or_alternative": 11
+    }
+  },
+  "open": {
+    "allergens": {
+      "dairy": 788,
+      "egg": 234,
+      "gluten": 656,
+      "peanut": 333,
+      "shellfish": 177,
+      "soy": 350,
+      "tree_nut": 329
+    },
+    "cuisines": {
+      "Biryani": 13,
+      "Chinese": 14,
+      "Desserts": 12,
+      "Healthy": 15,
+      "North Indian": 13,
+      "Seafood": 14,
+      "South Indian": 17,
+      "Street Food": 13
+    },
+    "dishes": 2775,
+    "jain_friendly": 725,
+    "median_prep": 18.0,
+    "median_price": 286.0,
+    "no_listed_allergens": 826,
+    "open_only": true,
+    "open_restaurants": 111,
+    "restaurants": 111,
+    "scope": "All cities",
+    "spice_levels": {
+      "0": 401,
+      "1": 498,
+      "2": 606,
+      "3": 633,
+      "4": 468,
+      "5": 169
+    },
+    "veg_type": {
+      "egg": 180,
+      "nonveg": 717,
+      "veg": 1878
+    }
+  },
+  "restaurants": {
+    "atypical_description_ids": [
+      "R007",
+      "R023",
+      "R041",
+      "R058",
+      "R077",
+      "R096",
+      "R111",
+      "R118"
+    ],
+    "closed_ids": [
+      "R013",
+      "R026",
+      "R039",
+      "R052",
+      "R065",
+      "R078",
+      "R091",
+      "R104",
+      "R117"
+    ],
+    "duplicate_groups_ignoring_id": [],
+    "hours": {
+      "10:00-23:00": 108,
+      "18:00-02:00": 12
+    },
+    "numeric": {
+      "lat": {
+        "iqr_outliers": 20,
+        "max": 28.68876,
+        "mean": 18.26987,
+        "median": 17.95987,
+        "min": 12.9004,
+        "q1": 13.06493,
+        "q3": 19.05003
+      },
+      "lng": {
+        "iqr_outliers": 0,
+        "max": 80.34771,
+        "mean": 76.71823,
+        "median": 77.39887,
+        "min": 72.80325,
+        "q1": 73.87461,
+        "q3": 78.45748
+      },
+      "price_band": {
+        "iqr_outliers": 0,
+        "max": 3,
+        "mean": 2.05,
+        "median": 2.0,
+        "min": 1,
+        "q1": 2.0,
+        "q3": 3.0
+      },
+      "rating": {
+        "iqr_outliers": 0,
+        "max": 4.8,
+        "mean": 3.96,
+        "median": 3.85,
+        "min": 3.2,
+        "q1": 3.575,
+        "q3": 4.4
+      }
+    },
+    "price_bands": {
+      "1": 29,
+      "2": 56,
+      "3": 35
+    }
+  }
+}
