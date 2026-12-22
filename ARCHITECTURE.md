@@ -1,6 +1,6 @@
 # Twiggy Genie architecture
 
-**Day 1 · Data import and exploration**. The catalogue explorer is the executable entry point. Supabase, commerce, MCP and chat are design targets for subsequent releases.
+**Day 2 · Commerce, identity and lifecycle**. The read-only explorer and commerce API are available. MCP and Genie are subsequent releases.
 
 ## Catalogue boundary · implemented in the foundation
 

@@ -1,4 +1,4 @@
-# Twiggy Genie | cumulative public file list | Day 1
+# Twiggy Genie | cumulative public file list | Day 2
 # This file belongs at the Git repository root.
 /*
 !/app/
@@ -21,9 +21,16 @@
 !/ARCHITECTURE.md
 !/README.md
 !/app/__init__.py
+!/app/api.py
+!/app/auth.py
 !/app/catalogue.py
+!/app/commerce.py
+!/app/db.py
 !/app/insights.py
 !/app/main.py
+!/app/models.py
+!/app/policy.py
+!/app/schema.sql
 !/app/static/index.html
 !/app/static/report.css
 !/app/static/report.js
@@ -38,14 +45,17 @@
 !/requirements.txt
 !/scripts/__init__.py
 !/scripts/audit.py
+!/scripts/commerce_smoke.py
 !/scripts/plots.py
 !/scripts/prepare_data.py
+!/scripts/seed.py
 !/scripts/source.py
 !/scripts/standalone.py
 !/tests/report.cjs
 !/tests/test_api.py
 !/tests/test_audit.py
 !/tests/test_catalogue.py
+!/tests/test_policy.py
 
 # Defence in depth. Never expose local credentials or data.
 .env
