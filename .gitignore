@@ -1,4 +1,4 @@
-# Twiggy Genie | cumulative public file list | Day 2
+# Twiggy Genie | cumulative public file list | Day 3
 # This file belongs at the Git repository root.
 /*
 !/app/
@@ -28,14 +28,17 @@
 !/app/db.py
 !/app/insights.py
 !/app/main.py
+!/app/mcp_client.py
 !/app/models.py
 !/app/policy.py
+!/app/remote.py
 !/app/schema.sql
 !/app/static/index.html
 !/app/static/report.css
 !/app/static/report.js
 !/constraints.txt
 !/docs/DATASET.md
+!/docs/MCP.md
 !/docs/figures/allergens.svg
 !/docs/figures/city_coverage.svg
 !/reports/allergens.csv
@@ -46,6 +49,7 @@
 !/scripts/__init__.py
 !/scripts/audit.py
 !/scripts/commerce_smoke.py
+!/scripts/mcp_smoke.py
 !/scripts/plots.py
 !/scripts/prepare_data.py
 !/scripts/seed.py

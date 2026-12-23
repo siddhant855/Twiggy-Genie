@@ -1,4 +1,4 @@
-# Twiggy Genie · Day 2
+# Twiggy Genie · Day 3
 
 This cumulative milestone includes the checked catalogue pipeline and the Postgres commerce API. [Architecture](ARCHITECTURE.md) · [Source audit](docs/DATASET.md).
 
@@ -7,6 +7,7 @@ This cumulative milestone includes the checked catalogue pipeline and the Postgr
 - Import of the private v1 ZIP, aggregate data reports and local explorer.
 - Dedicated Supabase Postgres schema, sign-up/login/logout, temporary evaluation users and profile updates.
 - Restaurant filters, eligible menus, versioned one-restaurant cart, preview, guarded simulated ordering, tracking and early cancellation.
+- Official Python SDK and eight typed tools at /mcp, using per-request bearer credentials. [Connect Inspector](docs/MCP.md).
 
 The publication sequence groups features by dependency. The integrated code was prepared in advance with AI assistance. Verification must use actual local or hosted runs. Full benchmark evidence and deployment configuration belong to Day 5.
 
@@ -29,7 +30,7 @@ Paste the generated private value into JWT_SECRET in .env. Set DATABASE_URL to t
 & $py -m scripts.audit
 & $py -m scripts.seed
 & $py -m unittest discover -s tests -v
-& $py -m uvicorn app.api:app --host 127.0.0.1 --port 8000
+& $py -m uvicorn app.remote:app --host 127.0.0.1 --port 8000
 ```
 
 On Linux create an environment with `python3.12 -m venv .venv`, activate via `source .venv/bin/activate`, use `cp .env.example .env`, replace `& $py` with `python` and use forward slashes. Use only requirements.txt for this milestone. constraints.txt documents the earlier catalogue-only environment.
@@ -37,6 +38,8 @@ On Linux create an environment with `python3.12 -m venv .venv`, activate via `so
 Open [health](http://127.0.0.1:8000/health) or [the API](http://127.0.0.1:8000/docs). Use POST /api/eval/token with `{"diet":"veg","allergens":["peanut"],"city":"Bengaluru","budget":500}`. It returns `{"token":"..."}`. Use the value as a bearer. Each call creates a new four-hour demo account. For persistent test access create your own account with POST /api/auth/signup. No shared password is stored.
 
 From another terminal with the environment active run `python -m scripts.commerce_smoke`. The separate Day 1 explorer runs with `python -m uvicorn app.main:app --port 8001`.
+
+Use `python -m scripts.mcp_smoke` against the running API to check the official client. Transport is Streamable HTTP at http://127.0.0.1:8000/mcp. Keep default order step and confirmation timings.
 
 ## AI usage
 

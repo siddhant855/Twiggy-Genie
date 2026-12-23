@@ -1,6 +1,6 @@
 # Twiggy Genie architecture
 
-**Day 2 · Commerce, identity and lifecycle**. The read-only explorer and commerce API are available. MCP and Genie are subsequent releases.
+**Day 3 · Authenticated external tool access**. Commerce and the MCP server are available. Genie and the web UI are subsequent releases.
 
 ## Catalogue boundary · implemented in the foundation
 
