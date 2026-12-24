@@ -1,10 +1,12 @@
-# Twiggy Genie | cumulative public file list | Day 3
+# Twiggy Genie | cumulative public file list | Day 4
 # This file belongs at the Git repository root.
 /*
 !/app/
 /app/*
 !/docs/
 /docs/*
+!/frontend/
+/frontend/*
 !/reports/
 /reports/*
 !/scripts/
@@ -15,21 +17,29 @@
 /app/static/*
 !/docs/figures/
 /docs/figures/*
+!/frontend/e2e/
+/frontend/e2e/*
+!/frontend/src/
+/frontend/src/*
 !/.env.example
 !/.gitattributes
 !/.gitignore
 !/ARCHITECTURE.md
 !/README.md
 !/app/__init__.py
+!/app/agent.py
 !/app/api.py
 !/app/auth.py
 !/app/catalogue.py
 !/app/commerce.py
 !/app/db.py
+!/app/genie.py
+!/app/groups.py
 !/app/insights.py
 !/app/main.py
 !/app/mcp_client.py
 !/app/models.py
+!/app/planner.py
 !/app/policy.py
 !/app/remote.py
 !/app/schema.sql
@@ -41,6 +51,20 @@
 !/docs/MCP.md
 !/docs/figures/allergens.svg
 !/docs/figures/city_coverage.svg
+!/frontend/.env.example
+!/frontend/.gitignore
+!/frontend/e2e/genie.spec.js
+!/frontend/index.html
+!/frontend/package-lock.json
+!/frontend/package.json
+!/frontend/playwright.config.js
+!/frontend/src/Account.jsx
+!/frontend/src/Group.jsx
+!/frontend/src/api.js
+!/frontend/src/main.jsx
+!/frontend/src/style.css
+!/frontend/vercel.json
+!/frontend/vite.config.js
 !/reports/allergens.csv
 !/reports/audit.json
 !/reports/cities.csv
@@ -48,23 +72,27 @@
 !/requirements.txt
 !/scripts/__init__.py
 !/scripts/audit.py
+!/scripts/chat_smoke.py
 !/scripts/commerce_smoke.py
 !/scripts/mcp_smoke.py
 !/scripts/plots.py
 !/scripts/prepare_data.py
 !/scripts/seed.py
+!/scripts/setup_env.py
 !/scripts/source.py
 !/scripts/standalone.py
 !/tests/report.cjs
 !/tests/test_api.py
 !/tests/test_audit.py
 !/tests/test_catalogue.py
+!/tests/test_planner.py
 !/tests/test_policy.py
 
 # Defence in depth. Never expose local credentials or data.
 .env
 .env.*
 !/.env.example
+!/frontend/.env.example
 *.pem
 *.key
 *.p12

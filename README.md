@@ -1,4 +1,4 @@
-# Twiggy Genie · Day 3
+# Twiggy Genie · Day 4
 
 This cumulative milestone includes the checked catalogue pipeline and the Postgres commerce API. [Architecture](ARCHITECTURE.md) · [Source audit](docs/DATASET.md).
 
@@ -8,6 +8,7 @@ This cumulative milestone includes the checked catalogue pipeline and the Postgr
 - Dedicated Supabase Postgres schema, sign-up/login/logout, temporary evaluation users and profile updates.
 - Restaurant filters, eligible menus, versioned one-restaurant cart, preview, guarded simulated ordering, tracking and early cancellation.
 - Official Python SDK and eight typed tools at /mcp, using per-request bearer credentials. [Connect Inspector](docs/MCP.md).
+- LangGraph and Groq planning, streaming React chat, live cart, speech controls, Hinglish, shared-order invitations, tracking and opt-in suggestions.
 
 The publication sequence groups features by dependency. The integrated code was prepared in advance with AI assistance. Verification must use actual local or hosted runs. Full benchmark evidence and deployment configuration belong to Day 5.
 
@@ -30,7 +31,7 @@ Paste the generated private value into JWT_SECRET in .env. Set DATABASE_URL to t
 & $py -m scripts.audit
 & $py -m scripts.seed
 & $py -m unittest discover -s tests -v
-& $py -m uvicorn app.remote:app --host 127.0.0.1 --port 8000
+& $py -m uvicorn app.genie:app --host 127.0.0.1 --port 8000
 ```
 
 On Linux create an environment with `python3.12 -m venv .venv`, activate via `source .venv/bin/activate`, use `cp .env.example .env`, replace `& $py` with `python` and use forward slashes. Use only requirements.txt for this milestone. constraints.txt documents the earlier catalogue-only environment.
@@ -40,6 +41,8 @@ Open [health](http://127.0.0.1:8000/health) or [the API](http://127.0.0.1:8000/d
 From another terminal with the environment active run `python -m scripts.commerce_smoke`. The separate Day 1 explorer runs with `python -m uvicorn app.main:app --port 8001`.
 
 Use `python -m scripts.mcp_smoke` against the running API to check the official client. Transport is Streamable HTTP at http://127.0.0.1:8000/mcp. Keep default order step and confirmation timings.
+
+Set GROQ_API_KEY in .env before starting the server for tool-calling mode. A blank key uses local parsing. Use Node 22.12+ and run `cd frontend`, `npm install` and `npm run dev`. Open [Genie](http://localhost:5173). From the project root run `python -m scripts.chat_smoke`. The UI's Demo button needs no password. Browser voice support varies. All purchases are simulated.
 
 ## AI usage
 

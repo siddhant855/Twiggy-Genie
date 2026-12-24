@@ -1,35 +1,10 @@
-# Twiggy Genie architecture
+# Architecture · Twiggy Genie
 
-**Day 3 · Authenticated external tool access**. Commerce and the MCP server are available. Genie and the web UI are subsequent releases.
-
-## Catalogue boundary · implemented in the foundation
+One FastAPI deployment hosts three logical components. The Docker image serves the Vite build at the API origin. A separate frontend is optional. PostgreSQL on Supabase is the durable source of truth. The original ZIP and benchmark expectations stay on the evaluator's machine.
 
 ```mermaid
 flowchart TD
-    Z["Private v1 ZIP"] --> V["Verify files and schemas"]
-    V --> C["Compare CSV and JSON"]
-    C --> P["Project approved catalogue fields"]
-    P --> F["Local catalogue.json"]
-    F --> A["FastAPI read-only summary"]
-    A --> W["City report and CSV"]
-    C --> E["Offline intent and data audit"]
-    E --> R["Aggregate reports and SVG charts"]
-```
-
-The importer reads named members in memory with size bounds. The original ZIP stays private. Source IDs, boolean flags, allergens, prices and spice values are preserved. The runtime file excludes every description, sample request and expected outcome. The web process reads only the projected catalogue and returns aggregates. It never serves the data directory. Missing or invalid data prevents startup.
-
-Run one service with Python 3.12, FastAPI, Pydantic and Uvicorn. The CLI uses the same schema checks as the service. Standard-library statistics and SVG keep the audit portable. HTTPX supports integration tests. The interactive report is plain HTML, CSS and browser JavaScript.
-
-
-## Integrated design target
-
-This section describes the complete planned architecture, including later milestones.
-
-One FastAPI deployment hosts three logical components. The web interface is a separate Vite build. PostgreSQL on Supabase is the durable source of truth. The original ZIP and benchmark expectations stay on the evaluator's machine.
-
-```mermaid
-flowchart TD
-    User["Diner"] --> Web["React chat on Vercel"]
+    User["Diner"] --> Web["React chat on the API origin"]
     Web -->|Bearer and streamed replies| Chat["FastAPI /api/chat"]
     Chat --> Graph["LangGraph turn"]
     Graph -->|Request text| Groq["Groq function call"]
