@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: twiggy-genie-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    autoDeploy: false
+    plan: free
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-120b
+      - key: ORDER_STEP_SECONDS
+        value: "30"
+      - key: PREVIEW_TTL_SECONDS
+        value: "300"

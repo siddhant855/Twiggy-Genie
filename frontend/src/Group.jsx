@@ -1,3 +1,4 @@
+import {Brand} from "./Account"
 import React,{useEffect,useState} from "react"
 import {api,pretty} from "./api"
 
@@ -19,7 +20,7 @@ export function Guest({invite,token,leave}) {
     }catch(e){setError(e.message)}finally{setBusy(false)}
   }
   return <section className="login">
-    <div className="brand">Twiggy <span>Genie</span></div>
+    <Brand/>
     <h1>Group order</h1>
     <p className="muted">Each tap adds one portion. The host reviews and places the order.</p>
     {error&&<p role="alert">{error}</p>}

@@ -1,0 +1,17 @@
+*
+!requirements.txt
+!app/
+!app/*.py
+!app/schema.sql
+!app/static/
+!app/static/*
+!deployment.lock
+!frontend/
+!frontend/package.json
+!frontend/package-lock.json
+!frontend/vite.config.js
+!frontend/index.html
+!frontend/src/
+!frontend/src/*.js
+!frontend/src/*.jsx
+!frontend/src/*.css

@@ -1,4 +1,4 @@
-# Twiggy Genie | cumulative public file list | Day 4
+# Twiggy Genie | cumulative public file list | Day 5
 # This file belongs at the Git repository root.
 /*
 !/app/
@@ -17,14 +17,18 @@
 /app/static/*
 !/docs/figures/
 /docs/figures/*
+!/docs/screenshots/
+/docs/screenshots/*
 !/frontend/e2e/
 /frontend/e2e/*
 !/frontend/src/
 /frontend/src/*
+!/.dockerignore
 !/.env.example
 !/.gitattributes
 !/.gitignore
 !/ARCHITECTURE.md
+!/Dockerfile
 !/README.md
 !/app/__init__.py
 !/app/agent.py
@@ -48,9 +52,14 @@
 !/app/static/report.js
 !/constraints.txt
 !/docs/DATASET.md
+!/docs/DEMO.md
+!/docs/DEPLOYMENT.md
+!/docs/EVALUATION.md
 !/docs/MCP.md
 !/docs/figures/allergens.svg
 !/docs/figures/city_coverage.svg
+!/docs/screenshots/chat.png
+!/docs/screenshots/preview.png
 !/frontend/.env.example
 !/frontend/.gitignore
 !/frontend/e2e/genie.spec.js
@@ -65,15 +74,20 @@
 !/frontend/src/style.css
 !/frontend/vercel.json
 !/frontend/vite.config.js
+!/render.yaml
 !/reports/allergens.csv
 !/reports/audit.json
+!/reports/checks.json
 !/reports/cities.csv
+!/reports/evals.csv
+!/reports/evals.json
 !/reports/spice.csv
 !/requirements.txt
 !/scripts/__init__.py
 !/scripts/audit.py
 !/scripts/chat_smoke.py
 !/scripts/commerce_smoke.py
+!/scripts/evaluate.py
 !/scripts/mcp_smoke.py
 !/scripts/plots.py
 !/scripts/prepare_data.py
@@ -81,10 +95,12 @@
 !/scripts/setup_env.py
 !/scripts/source.py
 !/scripts/standalone.py
+!/scripts/verify.py
 !/tests/report.cjs
 !/tests/test_api.py
 !/tests/test_audit.py
 !/tests/test_catalogue.py
+!/tests/test_evaluate.py
 !/tests/test_planner.py
 !/tests/test_policy.py
 
@@ -122,3 +138,6 @@ restaurants.csv
 restaurants.json
 intents.json
 catalogue.json
+
+!/deployment.lock
+!/scripts/live_check.py

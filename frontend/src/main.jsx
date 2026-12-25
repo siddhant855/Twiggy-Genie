@@ -1,13 +1,25 @@
 import React, {useEffect, useRef, useState} from "react"
 import {createRoot} from "react-dom/client"
 import {api,diets,pretty,stream} from "./api"
-import {Account,ProfileFields} from "./Account"
+import {Account,ProfileFields,Brand,Mark,Help,Mascot} from "./Account"
 import {Guest,Share} from "./Group"
+import {MapPin, UserRound, LogOut, ShoppingBag, ArrowUpRight, Bell, Workflow, ChevronDown, LoaderCircle, Check, CircleAlert, Square, Mic, ArrowUp, Volume2, RefreshCw, Store, Minus, Plus, Clock3, ArrowRight, History, ShieldCheck, Flame, Utensils, Languages, Heart} from "lucide-react"
+import "@fontsource-variable/dm-sans"
+import "@fontsource-variable/fraunces"
+import "@fontsource-variable/fraunces/wght-italic.css"
 import "./style.css"
 
 const recognition = window.SpeechRecognition || window.webkitSpeechRecognition
 const finished = o => ["DELIVERED","CANCELLED"].includes(o.status)
-const sample = ["Spicy veg under ₹300, no peanuts, within 30 minutes","Show me lunch options","Veg khana ₹350 ke andar","My usual"]
+const shortcuts = [
+  [Flame,"Spicy under ₹300","Order something spicy under ₹300"],
+  [Utensils,"Lunch ideas","Show me lunch options"],
+  [Languages,"Try Hinglish","Veg khana ₹350 ke andar"],
+  [Heart,"My usual","My usual"]
+]
+const steps=["PLACED","ACCEPTED","PREPARING","OUT_FOR_DELIVERY","DELIVERED"]
+const stamp=()=>new Date().toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit"})
+function Diet({type}){return <i aria-hidden="true" className={"diet "+type}/>}
 const id = () => crypto.randomUUID()
 
 function Workspace({token,exit}) {
@@ -54,7 +66,7 @@ function Workspace({token,exit}) {
       Math.max(0,Date.parse(approval.expires)-Date.now()))
     return ()=>clearTimeout(timer)
   },[approval])
-  useEffect(()=>{end.current?.scrollIntoView({block:"nearest"})},[messages])
+  useEffect(()=>{const log=end.current?.parentElement;if(log)log.scrollTop=log.scrollHeight},[messages])
   function orderEvent(order,notify=true){
     setOrders(old=>[order,...old.filter(o=>o.order_id!==order.order_id)].sort((a,b)=>Date.parse(b.placed_at)-Date.parse(a.placed_at)))
     if(notify)setMessages(old=>[...old,{key:id(),role:"status",text:"Order "+order.order_id.slice(0,8)+" · "+pretty(order.status).toLowerCase()}])
@@ -89,7 +101,7 @@ function Workspace({token,exit}) {
     if(!text||busy)return
     const reply=id()
     setBusy(true);setQuestion("");setError("");setApproval(null);setDictated(false)
-    setMessages(old=>[...old,{key:id(),role:"user",text},{key:reply,role:"bot",text:"",tools:[]}])
+    setMessages(old=>[...old,{key:id(),role:"user",time:stamp(),text},{key:reply,role:"bot",time:stamp(),text:"",tools:[]}])
     const update=fn=>setMessages(old=>old.map(m=>m.key===reply?fn(m):m))
     const controller=new AbortController()
     active.current=controller
@@ -131,41 +143,56 @@ function Workspace({token,exit}) {
     {error&&<button className="mt-3" disabled={busy} onClick={()=>send("clear cart")}>Reset cart</button>}</main>
 
   return <div className="shell">
-    <header className="flex items-center justify-between flex-wrap gap-3">
-      <div className="brand">Twiggy <span>Genie</span></div>
-      <div className="flex items-center gap-2 flex-wrap"><span className="muted">{profile.city}</span>
-        <button disabled={busy} onClick={()=>{setError("");setEdit(edit?null:profile)}}>{edit?"Close":"Profile"}</button>
-        <button disabled={busy} onClick={async()=>{try{await api("/api/auth/logout",token,null,"POST")}catch(e){report(e)}finally{exit()}}}>Sign out</button>
-      </div>
+    <header className="top">
+      <Brand/>
+      <nav>
+        <span className="place"><MapPin/>{profile.city}</span>
+        <button disabled={busy} onClick={()=>{setError("");setEdit(edit?null:profile)}}><UserRound/>{edit?"Close":"Profile"}</button>
+        <button className="quiet" aria-label="Sign out" title="Sign out" disabled={busy} onClick={async()=>{try{await api("/api/auth/logout",token,null,"POST")}catch(e){report(e)}finally{exit()}}}><LogOut/><span>Sign out</span></button>
+      </nav>
     </header>
-    {error&&<div role="alert" className="flex justify-between items-center gap-2">{error}<button onClick={()=>setError("")}>Dismiss</button></div>}
-    {edit?<form className="form login" onSubmit={save}><h1>Profile</h1>
+    {error&&<div role="alert" className="between">{error}<button onClick={()=>setError("")}>Dismiss</button></div>}
+    {edit?<form className="form login" onSubmit={save}><h1>Your profile</h1>
       <ProfileFields profile={edit} setProfile={setEdit}/>
       <p className="muted">Saving resets the cart, previews and group link.</p>
       <button className="primary">Save and reset cart</button><button type="button" onClick={()=>setEdit(null)}>Cancel</button></form>:
     <main className="layout">
-      <section className="chat panel">
-        <div className="flex items-center justify-between border-b border-stone-200 px-5 py-4 gap-3">
-          <div><h2>Order with Genie</h2><small>{diets[profile.diet]} · ₹{profile.budget} limit
-          {profile.allergens.length?" · Excludes "+profile.allergens.map(pretty).join(", "):""}</small></div>
-          <a className="mobile" href="#cart">Cart ({cart?.items.length||0})</a>
+      <section className="chat panel" id="chat">
+        <div className="chatHead between">
+          <div className="flex gap-3 items-center">
+            <div className="avatar"><Mark/></div>
+            <div><h2>Chat with Genie</h2><small><span className="cityLabel">{profile.city} · </span>{diets[profile.diet]} · ₹{profile.budget} limit
+              {profile.allergens.length?" · Excludes "+profile.allergens.map(pretty).join(", "):""}</small></div>
+          </div>
+          <Help/>
+          <a className="mobile" href="#cart" aria-label="View cart"><ShoppingBag/>{cart?.items.reduce((n,i)=>n+i.quantity,0)||0}</a>
         </div>
         <div className="timeline" role="log" aria-live="polite">
-          {!messages.length&&<div className="welcome"><h1>What would you like?</h1>
-            <p>Try a dish, budget or delivery time. You’ll review the cart before ordering.</p>
-            <div className="flex flex-wrap gap-2 mt-4">{sample.map(x=><button key={x} onClick={()=>send(x)}>{x}</button>)}</div>
+          {!messages.length&&<div className="welcome">
+            <Mascot/>
+            <h1>What’s on your <em>mind?</em></h1>
+            <p>Tell me what you’re craving, or try one of these.</p>
+            <div className="shortcuts">{shortcuts.map(([Icon,label,question])=>
+              <button key={label} title={question} onClick={()=>send(question)} disabled={busy}><Icon/>{label}<ArrowUpRight/></button>)}</div>
           </div>}
-          {messages.map(m=><div className={m.role} key={m.key}>
-            {m.tools?.length>0&&<details className="trace"><summary>{m.tools.length} tool calls {m.mode?"· "+m.mode:""}</summary>
-              {m.tools.map((x,i)=><small key={i}>{pretty(x.name)} · {x.phase==="start"?"running":x.code}</small>)}
-            </details>}
-            {m.text||"Working…"}
-            {m.choices?.dishes.map(d=><div className="row" key={d.id}>
-              <div><b>{d.name}</b><small>{d.restaurant_name} · {d.eta_minutes} min · {d.id}</small>
-              <small>{d.veg_type} · {d.allergens.join(", ")||"No listed allergens"}</small></div>
-              <button disabled={busy} onClick={()=>send("Add "+m.choices.quantity+" "+d.id,{limits:m.choices.limits})}>
-                Add ₹{d.price*m.choices.quantity}</button></div>)}
-          </div>)}
+          {messages.map(m=>m.role==="status"?<div key={m.key} className="status"><Bell/>{m.text}</div>:
+            <div className={m.role} key={m.key}>
+              {m.role==="bot"&&<div className="mini"><Mark/></div>}
+              <div className="content">
+                <div className="caption">{m.role==="bot"?"Genie":"You"} <time>{m.time}</time></div>
+                <div className="bubble">
+                  {m.tools?.length>0&&<details className="trace"><summary><Workflow/>{m.tools.length} tool {m.tools.length===1?"call":"calls"} {m.mode?"· "+m.mode:""}<ChevronDown/></summary>
+                    {m.tools.map((x,i)=><small key={i}>{x.phase==="start"?<LoaderCircle className="spin"/>:x.ok?<Check/>:<CircleAlert/>}{pretty(x.name)} <span>{x.phase==="start"?"Running":pretty(x.code||"").toLowerCase()}</span></small>)}
+                  </details>}
+                  {m.text||<span className="working">Working…</span>}
+                  {m.choices?.dishes.map(d=><div className="row option" key={d.id}>
+                    <div><b><Diet type={d.veg_type}/>{d.name}</b><small>{d.restaurant_name} · {d.eta_minutes} min · {d.id}</small>
+                    <small>{d.veg_type} · {d.allergens.map(pretty).join(", ")||"No listed allergens"}</small></div>
+                    <button disabled={busy} onClick={()=>send("Add "+m.choices.quantity+" "+d.id,{limits:m.choices.limits})}>
+                      Add ₹{d.price*m.choices.quantity}</button></div>)}
+                </div>
+              </div>
+            </div>)}
           <div ref={end}/>
         </div>
         {approval&&!busy&&<div className="notice flex flex-wrap gap-2 items-center">
@@ -174,51 +201,74 @@ function Workspace({token,exit}) {
           <button onClick={()=>send("no")}>No</button>
         </div>}
         <form className="composer" onSubmit={e=>{e.preventDefault();send(question,{channel:dictated?"voice":"text"})}}>
-          <div className="flex gap-2"><input aria-label="Message Genie" placeholder="Type in English or Hinglish" maxLength={800} disabled={busy}
-            value={question} onChange={e=>setQuestion(e.target.value)} required/>
-            <button disabled={busy||!question.trim()} className="primary">Send</button></div>
-          <div className="flex items-center gap-3 flex-wrap mt-2">
-            {recognition&&<button type="button" disabled={busy} onClick={dictate}>{listen?"Stop listening":"Voice input"}</button>}
-            {"speechSynthesis" in window&&<label className="check"><input type="checkbox" checked={speak}
-              onChange={e=>{setSpeak(e.target.checked);if(!e.target.checked)window.speechSynthesis.cancel()}}/>Read aloud</label>}
-            {dictated&&<small>Review transcript. Use the button to approve.</small>}
+          <div className="entryline">
+            {recognition&&<button className={"icon talk"+(listen?" recording":"")} type="button" disabled={busy} title={listen?"Stop listening":"Voice input"} aria-label={listen?"Stop listening":"Voice input"} onClick={dictate}>{listen?<Square/>:<Mic/>}</button>}
+            <input aria-label="Message Genie" placeholder={listen?"Listening…":"Type in English or Hinglish…"} maxLength={800} disabled={busy}
+              value={question} onChange={e=>setQuestion(e.target.value)} required/>
+            <button aria-label="Send" disabled={busy||!question.trim()} className="primary send">{busy?<LoaderCircle className="spin"/>:<ArrowUp/>}</button>
+          </div>
+          <div className="composerFoot">
+            {"speechSynthesis" in window&&<label className="check"><Volume2/>Read aloud<input type="checkbox" checked={speak}
+              onChange={e=>{setSpeak(e.target.checked);if(!e.target.checked)window.speechSynthesis.cancel()}}/></label>}
+            <small>{dictated?"Review your transcript. Use the button to approve.":"You’ll review your cart before ordering."}</small>
           </div>
         </form>
       </section>
-      <aside className="space-y-4" id="cart">
+      <aside id="cart">
         <section className="panel box">
-          <div className="flex items-center justify-between"><h2>Your cart</h2><button disabled={busy} onClick={refresh}>Refresh</button></div>
-          {!cart?.items.length?<p className="muted my-4">Your cart is empty. Ask Genie for a suggestion.</p>:<>
-            <p className="mt-3 font-semibold">{cart.items[0].restaurant_name}</p>
-            {cart.items.map(line=><div className="row" key={line.id}>
-              <div>{line.quantity} × {line.name}<small>{line.id} · ₹{line.price} each · Spice {line.spice_level}/5</small>
-                <small>{line.veg_type} · {line.allergens.map(pretty).join(", ")||"No listed allergens"}</small>
-                <button className="link" disabled={busy} onClick={()=>send("Remove "+line.id)}>Remove</button></div>
-              <b>₹{line.subtotal}</b></div>)}
-            <div className="row"><b>Total</b><b>₹{cart.total}</b></div>
-            <p>{cart.eta_minutes} min · {Math.max(...cart.items.map(x=>x.prep_minutes))} prep + {cart.items[0].travel_minutes} travel</p>
-            <small>{profile.address} · {profile.city}{cart.approximate_location?" · approximate":""}</small>
-            <div className="flex gap-2 mt-4"><button disabled={busy} className="primary grow" onClick={()=>send("Preview")}>Review order</button>
+          <div className="between"><h2><ShoppingBag/>Your cart</h2><button className="icon" aria-label="Refresh" title="Refresh cart" disabled={busy} onClick={refresh}><RefreshCw/></button></div>
+          {!cart?.items.length?<div className="empty">
+            <svg width="122" height="106" viewBox="0 0 122 106" aria-hidden="true" stroke="#195340" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" fill="none">
+              <ellipse fill="#f2e9d6" stroke="none" cx="60" cy="95" rx="48" ry="5"/>
+              <path d="M39 42v-17a12 12 0 0 1 24 0v17"/>
+              <path fill="#f5ab52" d="m27 32 57-6 14 52-57 7-15-6Z"/>
+              <path fill="#ffda96" d="m40 40 50-7 10 54-60 8Z"/>
+              <path fill="#fbb76a" d="m27 32 13 8v55L21 84Z"/>
+              <path d="M22 84l10-7-1-32m1 32 8 16M52 46l-2-18a12 12 0 0 1 24-2l2 16M58 60v4m21-6v4m-15 7q6 7 12-1" strokeWidth="3"/>
+              <path d="m98 12 1 11m8-6 6-5m-5 14 9 1M14 49l-6-5m6 13-8 2" stroke="#f56b27"/>
+            </svg>
+            <p>Your cart is empty.</p><small>Ask Genie for a suggestion.</small>
+          </div>:<>
+            <p className="store"><Store/>{cart.items[0].restaurant_name}</p>
+            {cart.items.map(line=><div className="line" key={line.id}>
+              <div className="between"><b><Diet type={line.veg_type}/>{line.quantity} × {line.name}</b><strong>₹{line.subtotal}</strong></div>
+              <small>{line.id} · ₹{line.price} each · Spice {line.spice_level}/5</small>
+              <small>{line.veg_type} · {line.allergens.map(pretty).join(", ")||"No listed allergens"}</small>
+              <div className="lineActions">
+                {cart.items.length===1&&<div className="stepper">
+                  <button disabled={busy||line.quantity<=1} onClick={()=>send("Make it "+(line.quantity-1))} aria-label="Decrease quantity"><Minus/></button>
+                  {line.quantity}
+                  <button disabled={busy||line.quantity>=100} onClick={()=>send("Make it "+(line.quantity+1))} aria-label="Increase quantity"><Plus/></button>
+                </div>}
+                <button className="link" disabled={busy} onClick={()=>send("Remove "+line.id)}>Remove</button>
+              </div>
+            </div>)}
+            <div className="between total"><b>Total</b><b>₹{cart.total}</b></div>
+            <p className="eta"><Clock3/>{cart.eta_minutes} min <span>· {Math.max(...cart.items.map(x=>x.prep_minutes))} prep + {cart.items[0].travel_minutes} travel</span></p>
+            <small className="destination">{profile.address} · {profile.city}{cart.approximate_location?" · approximate":""}</small>
+            <div className="flex gap-2 mt-4"><button disabled={busy} className="primary grow" onClick={()=>send("Preview")}>Review order<ArrowRight/></button>
               <button disabled={busy} onClick={()=>send("Clear cart")}>Clear</button></div>
             <Share token={token} report={report}/>
           </>}
+          <a className="mobile back" href="#chat"><ArrowUp/>Back to chat</a>
         </section>
-        <section className="panel box"><h2>Recent orders</h2>
-          {!orders.length&&<p className="muted mt-2">No orders yet.</p>}
-          {orders.map(o=><div className="row" key={o.order_id}>
-            <div><b>₹{o.cart.total} · {pretty(o.status).toLowerCase()}</b>
-              <small>{o.cart.items[0].name} · {o.order_id.slice(0,8)}</small>
-              <button disabled={busy} className="link" onClick={()=>send("Track order",{order_id:o.order_id})}>Track</button>
-              {["PLACED","ACCEPTED"].includes(o.status)&&<button disabled={busy} className="link ml-3"
-                onClick={()=>send("Cancel order",{order_id:o.order_id})}>Cancel order</button>}</div>
+        <section className="panel box orders"><h2><History/>Recent orders</h2>
+          {!orders.length&&<p className="muted mt-3">No orders yet.</p>}
+          {orders.map(o=><div className="receipt" key={o.order_id}>
+            <div className="between"><b>₹{o.cart.total}</b><span className={"badge "+o.status}>{pretty(o.status).toLowerCase()}</span></div>
+            <small>{o.cart.items[0].name} · {o.order_id.slice(0,8)}</small>
+            {o.status!=="CANCELLED"&&<ol className="progress" aria-label="Order progress">{steps.map((s,i)=>
+              <li key={s} className={i<=steps.indexOf(o.status)?"reached":""} title={pretty(s)} aria-current={s===o.status?"step":undefined}><span className="sr-only">{pretty(s)}</span></li>)}</ol>}
+            <button disabled={busy} className="link" onClick={()=>send("Track order",{order_id:o.order_id})}>Track</button>
+            {["PLACED","ACCEPTED"].includes(o.status)&&<button disabled={busy} className="link ml-4"
+              onClick={()=>send("Cancel order",{order_id:o.order_id})}>Cancel order</button>}
           </div>)}
         </section>
-        <small>Simulation only. Ingredient labels can be incomplete. Chat may be sent to Groq. Speech support depends on your browser.</small>
+        <small className="disclosure"><ShieldCheck/>Simulation only. Check ingredient labels. Chat may be processed by Groq.</small>
       </aside>
     </main>}
   </div>
 }
-
 function App(){
   const [token,setToken]=useState("")
   const [invite,setInvite]=useState(()=>new URLSearchParams(location.hash.slice(1)).get("join"))

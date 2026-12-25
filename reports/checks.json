@@ -1,0 +1,52 @@
+[
+  {
+    "check": "Dependencies",
+    "exit_code": 0,
+    "seconds": 3.16
+  },
+  {
+    "check": "Python tests",
+    "exit_code": 0,
+    "seconds": 4.38
+  },
+  {
+    "check": "Catalogue export",
+    "exit_code": 0,
+    "seconds": 0.52
+  },
+  {
+    "check": "Catalogue JS",
+    "exit_code": 0,
+    "seconds": 0.7
+  },
+  {
+    "check": "React build",
+    "exit_code": 0,
+    "seconds": 5.81
+  },
+  {
+    "check": "Commerce API",
+    "exit_code": 0,
+    "seconds": 15.5
+  },
+  {
+    "check": "MCP",
+    "exit_code": 0,
+    "seconds": 16.05
+  },
+  {
+    "check": "Genie",
+    "exit_code": 0,
+    "seconds": 81.78
+  },
+  {
+    "check": "Browser",
+    "exit_code": 0,
+    "seconds": 56.3
+  },
+  {
+    "check": "40 intents",
+    "exit_code": 0,
+    "seconds": 810.03
+  }
+]
