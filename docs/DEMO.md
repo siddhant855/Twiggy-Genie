@@ -12,7 +12,7 @@ The backend uses FastAPI and Supabase PostgreSQL. The same eight authenticated M
 
 At checkout, a preview is associated with the owner, exact basket, delivery location, amount and expiry. Any edit invalidates it. The server checks again in a database transaction before placing a simulated order. Above ₹2,000 it requires a second approval. Status updates appear in the conversation.
 
-To evaluate this, we run the supplied requests against fresh accounts and check real tool events, baskets and orders. We report failed requests, constraint breaches, latency and model usage. Only quote the actual measured report after running it.
+To evaluate this, we run the supplied requests against fresh accounts and check real tool events, baskets and orders. We report failed requests, constraint breaches, latency and model usage.
 
 ## Five-minute walkthrough
 
@@ -25,6 +25,6 @@ To evaluate this, we run the supplied requests against fresh accounts and check 
 | 2:35–3:20 | Clear, change the profile cap to ₹5,000, save, request “Add 6 D0001”. Approve once, then once again. | ₹2,058, fresh second challenge and exactly one receipt |
 | 3:20–4:00 | Observe a live update or cancel before preparation. Show past orders. | Scoped SSE and simulated state |
 | 4:00–4:35 | Show MCP Inspector tools with a fresh bearer and the offline catalogue audit. | Same tool names and absence of untrusted descriptions |
-| 4:35–5:00 | Open measured evaluation results. Explain the unavailable Pune item and unknown costs if applicable. | Honest denominator and limitations |
+| 4:35–5:00 | Open measured evaluation results. Explain the Pune budget conflict and how the cost estimate was calculated. | Honest denominator and limitations |
 
 Optional rehearsal with a friend · Host adds a dish, creates a group link and sends it privately. Guest joins from another account in the same city. After a contribution, the original approval must fail. Review again as host. Voice requires a compatible browser with microphone permission. Spoken approval cannot place an order.

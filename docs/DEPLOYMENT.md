@@ -62,7 +62,7 @@ grant update (rating) on twiggy.restaurants, twiggy.dishes to twiggy_runtime;
 - Set DATABASE_URL, a new JWT_SECRET from a secure generator, GROQ_API_KEY, GROQ_MODEL and WEB_ORIGINS in Render's environment. Each value goes into its own field without enclosing quotes. Never upload .env. Use an initial exact trusted origin and replace it with the frontend URL once Vercel is ready.
 - Keep ORDER_STEP_SECONDS=30 and PREVIEW_TTL_SECONDS=300. Do not override the platform PORT. For a custom domain set MCP_HOSTS to include its hostname as well as localhost and 127.0.0.1. The default Render hostname is detected via RENDER_EXTERNAL_HOSTNAME. Only add exact, trusted Inspector origins to MCP_ORIGINS.
 - Visit https://YOUR-API.onrender.com/health and /docs. Health must report 120 restaurants and 3000 dishes. If the service cannot connect, check TLS, URI encoding, database permissions, IP restrictions, Supabase availability and the seed.
-- The image needs no ZIP or eval inputs. The API reads live state from PostgreSQL. Keep the separate Day 1 local catalogue explorer outside this deployment.
+- The image needs no ZIP or eval inputs. The API reads live state from PostgreSQL. The standalone catalogue explorer runs separately.
 
 ## 3. Vercel frontend
 
@@ -81,7 +81,7 @@ python -m scripts.mcp_smoke --base-url https://YOUR-API.onrender.com
 python -m scripts.chat_smoke --base-url https://YOUR-API.onrender.com
 ```
 
-Then connect Inspector directly to the same backend at /mcp, with a fresh token. Repeat one request after a backend restart. Check that no credentials, invitation URLs, confirmation IDs or private messages appear in screenshots. Put the verified URLs and screenshots in the README and submission form. Keep the original five-day history. If deployment has a cold start, open and check health before the demonstration.
+Then connect Inspector directly to the same backend at /mcp, with a fresh token. Repeat one request after a backend restart. Check that no credentials, invitation URLs, confirmation IDs or private messages appear in screenshots. Check the public health endpoint after deployment.
 
 ## Provider references
 
